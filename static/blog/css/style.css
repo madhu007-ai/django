@@ -1,0 +1,918 @@
+/* ==========================================================================
+   CSS BLOG TEXAS 101
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+    /* Warm white palette */
+    --color-bg: #faf5ec;
+    --color-surface: #fffdf9;
+    --color-surface-raised: #ffffff;
+    --color-surface-sunken: #f6efe1;
+    --color-border: #e9dfcd;
+    --color-border-soft: #f0e7d6;
+
+    /* Text */
+    --color-ink: #1f1a15;
+    --color-text: #2b2420;
+    --color-text-muted: #6f6459;
+    --color-text-faint: #a49889;
+
+    /* Accent — warm gold / bronze */
+    --color-accent: #bb8a3f;
+    --color-accent-light: #d9ac5f;
+    --color-accent-dark: #8f651f;
+    --color-accent-soft: #f4e8cd;
+    --color-accent-2: #a9573f;
+
+    /* Feedback */
+    --color-danger: #b3452f;
+    --color-danger-soft: #f7e6e1;
+    --color-success: #4d7a4f;
+    --color-success-soft: #e9f1e6;
+
+    /* Elevation */
+    --shadow-xs: 0 1px 2px rgba(38, 28, 15, 0.05);
+    --shadow-sm: 0 2px 8px rgba(38, 28, 15, 0.06), 0 1px 2px rgba(38, 28, 15, 0.05);
+    --shadow-md: 0 12px 28px -8px rgba(38, 28, 15, 0.16), 0 2px 8px rgba(38, 28, 15, 0.06);
+    --shadow-lg: 0 24px 56px -16px rgba(38, 28, 15, 0.24), 0 4px 12px rgba(38, 28, 15, 0.08);
+    --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    --shadow-glow: 0 0 0 4px var(--color-accent-soft);
+
+    /* Type */
+    --font-heading: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 22px;
+    --radius-xl: 28px;
+
+    --container-width: 880px;
+
+    --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* --------------------------------------------------------------------------
+   Reset & base
+   -------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background-color: var(--color-bg);
+    background-image:
+        radial-gradient(ellipse 900px 500px at 12% -10%, rgba(187, 138, 63, 0.10), transparent 55%),
+        radial-gradient(ellipse 700px 500px at 100% 0%, rgba(169, 87, 63, 0.07), transparent 50%),
+        radial-gradient(ellipse 1000px 700px at 50% 110%, rgba(187, 138, 63, 0.06), transparent 60%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+    background-attachment: fixed;
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    accent-color: var(--color-accent);
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border) var(--color-bg);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    color: var(--color-ink);
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0 0 0.6em;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+}
+
+h1 {
+    font-size: 2.6rem;
+    letter-spacing: -0.02em;
+}
+
+h2 {
+    font-size: 1.7rem;
+}
+
+h3 {
+    font-size: 1.3rem;
+}
+
+h4 {
+    font-size: 1.1rem;
+}
+
+p {
+    margin: 0 0 1em;
+    color: var(--color-text);
+    text-wrap: pretty;
+}
+
+a {
+    color: var(--color-accent-dark);
+    text-decoration: none;
+    transition: color 0.2s var(--ease-premium);
+}
+
+a:hover {
+    color: var(--color-accent);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+hr {
+    border: none;
+    height: 1px;
+    margin: 2.5rem 0;
+    background: linear-gradient(90deg, transparent, var(--color-border) 15%, var(--color-border) 85%, transparent);
+}
+
+img {
+    max-width: 100%;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+}
+
+::selection {
+    background: var(--color-accent-soft);
+    color: var(--color-accent-dark);
+}
+
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 10px;
+    border: 3px solid var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-accent-light);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        transition-duration: 0.001ms !important;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Motion
+   -------------------------------------------------------------------------- */
+
+@keyframes riseIn {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Layout — header / nav / main / footer
+   -------------------------------------------------------------------------- */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(255, 253, 249, 0.78);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border-bottom: 1px solid var(--color-border-soft);
+}
+
+/* Solid fallback where backdrop-filter isn't supported, so the header
+   doesn't read as a washed-out, low-contrast bar over scrolling content */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    header {
+        background: var(--color-surface);
+        box-shadow: var(--shadow-xs);
+    }
+}
+
+header nav {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.75rem;
+}
+
+header nav a {
+    font-family: var(--font-heading);
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--color-text);
+    position: relative;
+    padding-bottom: 3px;
+}
+
+header nav a:first-child {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-right: auto;
+    padding-bottom: 0;
+    background: linear-gradient(120deg, var(--color-accent-dark), var(--color-accent) 55%, var(--color-accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: -0.01em;
+    transition: filter 0.3s var(--ease-premium);
+}
+
+header nav a:first-child:hover {
+    filter: brightness(1.15);
+    color: transparent;
+}
+
+header nav a:not(:first-child)::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 100%;
+    bottom: -1px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--color-accent), var(--color-accent-2));
+    transition: right 0.28s var(--ease-premium);
+}
+
+header nav a:not(:first-child):hover::after {
+    right: 0;
+}
+
+header nav a:hover {
+    color: var(--color-accent-dark);
+}
+
+header nav span {
+    color: var(--color-text-muted);
+    font-size: 0.88rem;
+    letter-spacing: 0.02em;
+}
+
+main {
+    flex: 1;
+    width: 100%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 3.5rem 1.5rem 4.5rem;
+    animation: riseIn 0.5s var(--ease-premium) both;
+}
+
+footer {
+    position: relative;
+    border-top: 1px solid var(--color-border-soft);
+    padding: 2.25rem 1.5rem;
+    text-align: center;
+}
+
+footer::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+}
+
+footer p {
+    margin: 0;
+    color: var(--color-text-faint);
+    font-size: 0.82rem;
+    letter-spacing: 0.03em;
+}
+
+/* --------------------------------------------------------------------------
+   Page heading (post_list, search, about, contact)
+   -------------------------------------------------------------------------- */
+
+main>h1 {
+    margin-bottom: 2.25rem;
+    padding-bottom: 1.1rem;
+    position: relative;
+}
+
+main>h1::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 56px;
+    height: 3px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--color-accent), var(--color-accent-2));
+}
+
+/* --------------------------------------------------------------------------
+   Post listings (home, post_list, search)
+   -------------------------------------------------------------------------- */
+
+main article,
+main>h2 {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-soft);
+    border-radius: var(--radius-xl);
+    padding: 2rem 2.25rem;
+    margin-bottom: 1.75rem;
+    box-shadow: var(--shadow-sm), var(--shadow-inset);
+    transition: box-shadow 0.3s var(--ease-premium), transform 0.3s var(--ease-premium), border-color 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+main article::before,
+main>h2::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-accent), var(--color-accent-2));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+main article:hover,
+main>h2:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-3px);
+    border-color: var(--color-border);
+}
+
+main article:hover::before,
+main>h2:hover::before {
+    opacity: 1;
+}
+
+/* home's post entries (title/content/meta) and post_detail's header
+   (title/meta) are bare h2/p siblings rather than <article>; stack up to
+   three into one seamless card (no gaps, no negative margins) */
+main>h2 {
+    border-bottom: none;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    padding: 1.85rem 2.25rem 0.9rem;
+    margin-bottom: 0;
+    font-size: 1.45rem;
+}
+
+main>h2:hover {
+    transform: none;
+    box-shadow: var(--shadow-sm), var(--shadow-inset);
+}
+
+/* baseline: an "open" middle segment (side borders only) — home's content
+   excerpt sits between the title and the meta line, so it stays open here */
+main>h2+p {
+    background: var(--color-surface);
+    border-left: 1px solid var(--color-border-soft);
+    border-right: 1px solid var(--color-border-soft);
+    padding: 0.75rem 2.25rem 1.1rem;
+    margin: 0;
+    color: var(--color-text-muted);
+    line-height: 1.75;
+}
+
+/* post_detail only has one bare p (the meta line) between h2 and <hr>, so
+   :not(:has(+ p)) catches it here and closes the card immediately */
+main>h2+p:not(:has(+ p)),
+main>h2+p+p {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-soft);
+    border-top: none;
+    border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+    padding: 0 2.25rem 1.6rem;
+    margin: 0 0 1.75rem;
+    box-shadow: var(--shadow-sm);
+}
+
+article h2,
+main>h2 {
+    font-size: 1.45rem;
+    margin-bottom: 0.85rem;
+}
+
+article h2 a,
+main>h2 a {
+    color: var(--color-accent-dark);
+    background-image: linear-gradient(var(--color-accent), var(--color-accent));
+    background-repeat: no-repeat;
+    background-position: left bottom;
+    background-size: 0% 1px;
+    transition: background-size 0.3s var(--ease-premium), color 0.3s var(--ease-premium);
+}
+
+article h2 a:hover,
+main>h2 a:hover {
+    color: var(--color-accent);
+    background-size: 100% 1px;
+}
+
+article p,
+main p {
+    color: var(--color-text-muted);
+}
+
+main article p:last-child,
+main>h2+p+p {
+    font-size: 0.8rem;
+    color: var(--color-text-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   Post detail
+   -------------------------------------------------------------------------- */
+
+/* post_detail's title is the only h2 followed later by an <hr>; home/post_list
+   cards have no <hr> at all, so this never matches a listing heading */
+main>h2:has(~ hr) {
+    font-size: 2.15rem;
+}
+
+main>h2:has(~ hr)+p {
+    color: var(--color-accent-dark);
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 2rem;
+}
+
+main img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    margin: 2rem 0;
+    transition: transform 0.4s var(--ease-premium);
+}
+
+main img:hover {
+    transform: scale(1.015);
+}
+
+main h3 {
+    margin-top: 2.25rem;
+}
+
+main hr+p {
+    font-size: 1.08rem;
+    line-height: 1.9;
+    color: var(--color-text);
+}
+
+main hr+p:first-letter {
+    font-family: var(--font-heading);
+    font-size: 3.4em;
+    font-weight: 700;
+    float: left;
+    line-height: 0.82;
+    padding: 0.06em 0.1em 0 0;
+    color: var(--color-accent-dark);
+}
+
+main>div[style] {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-soft) !important;
+    border-left: 3px solid var(--color-accent-soft) !important;
+    border-radius: var(--radius-md);
+    padding: 1.35rem 1.6rem !important;
+    margin-bottom: 0.85rem;
+    box-shadow: var(--shadow-xs);
+    transition: border-left-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+main>div[style]:hover {
+    border-left-color: var(--color-accent) !important;
+    box-shadow: var(--shadow-sm);
+}
+
+main>div[style] strong {
+    color: var(--color-ink);
+    font-family: var(--font-heading);
+    font-size: 1.02rem;
+}
+
+/* --------------------------------------------------------------------------
+   Rich post-body typography — blockquotes, code, lists, tables
+   (post bodies are rendered as raw HTML, so give editorial content its
+   own polish rather than falling back to browser defaults)
+   -------------------------------------------------------------------------- */
+
+main blockquote {
+    margin: 1.75rem 0;
+    padding: 1.1rem 1.6rem;
+    background: var(--color-surface);
+    border-left: 3px solid var(--color-accent);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    box-shadow: var(--shadow-xs);
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: 1.12rem;
+    line-height: 1.7;
+    color: var(--color-text);
+}
+
+main blockquote p:last-child {
+    margin-bottom: 0;
+}
+
+main blockquote cite {
+    display: block;
+    margin-top: 0.6rem;
+    font-family: var(--font-body);
+    font-style: normal;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-text-faint);
+}
+
+main code {
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+    background: var(--color-accent-soft);
+    color: var(--color-accent-dark);
+    padding: 0.18em 0.42em;
+    border-radius: 5px;
+}
+
+main pre {
+    background: var(--color-ink);
+    color: #f0e7d6;
+    border-radius: var(--radius-md);
+    padding: 1.35rem 1.6rem;
+    overflow-x: auto;
+    margin: 1.75rem 0;
+    box-shadow: var(--shadow-md);
+}
+
+main pre code {
+    background: none;
+    color: inherit;
+    padding: 0;
+    font-size: 0.88rem;
+    line-height: 1.65;
+}
+
+main ul,
+main ol {
+    padding-left: 1.4rem;
+    margin: 0 0 1.25rem;
+    color: var(--color-text);
+}
+
+main li {
+    margin-bottom: 0.5rem;
+    line-height: 1.75;
+}
+
+main li::marker {
+    color: var(--color-accent);
+    font-weight: 600;
+}
+
+main table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.75rem 0;
+    background: var(--color-surface);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-xs);
+}
+
+main th,
+main td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--color-border-soft);
+}
+
+main th {
+    background: var(--color-surface-sunken);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--color-ink);
+    font-size: 0.92rem;
+}
+
+main tr:last-child td {
+    border-bottom: none;
+}
+
+main tr:hover td {
+    background: var(--color-accent-soft);
+}
+
+/* --------------------------------------------------------------------------
+   Forms — login, register, post create/edit, comments, search
+   -------------------------------------------------------------------------- */
+
+form {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-soft);
+    border-radius: var(--radius-xl);
+    padding: 2.5rem 2.5rem;
+    box-shadow: var(--shadow-md), var(--shadow-inset);
+    position: relative;
+    overflow: hidden;
+}
+
+form::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-accent), var(--color-accent-2));
+}
+
+form.form-signin {
+    max-width: 440px;
+    margin: 1rem auto;
+}
+
+form p {
+    margin-bottom: 1.25rem;
+}
+
+form label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    margin-bottom: 0.45rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+form input[type="text"],
+form input[type="password"],
+form input[type="email"],
+form input[type="number"],
+form input[type="url"],
+form input[type="search"],
+form input[type="file"],
+form select,
+form textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-family: var(--font-body);
+    font-size: 0.98rem;
+    color: var(--color-text);
+    background: var(--color-surface-raised);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+form textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+form input:hover,
+form select:hover,
+form textarea:hover {
+    border-color: var(--color-text-faint);
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: var(--shadow-glow);
+}
+
+form ul.errorlist {
+    list-style: none;
+    margin: 0.35rem 0 0.65rem;
+    padding: 0.65rem 0.95rem;
+    background: var(--color-danger-soft);
+    border: 1px solid rgba(179, 69, 47, 0.22);
+    border-radius: var(--radius-sm);
+    color: var(--color-danger);
+    font-size: 0.85rem;
+}
+
+/* --------------------------------------------------------------------------
+   Buttons
+   -------------------------------------------------------------------------- */
+
+button,
+input[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #fffaf2;
+    background: linear-gradient(135deg, var(--color-accent-light) 0%, var(--color-accent) 45%, var(--color-accent-dark) 100%);
+    background-size: 160% 160%;
+    background-position: 0% 50%;
+    border: none;
+    border-radius: 999px;
+    padding: 0.8rem 1.9rem;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    transition: box-shadow 0.3s var(--ease-premium), transform 0.3s var(--ease-premium), background-position 0.5s var(--ease-premium);
+}
+
+button::before,
+input[type="submit"]::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.35) 48%, transparent 65%);
+    transform: translateX(-120%);
+    transition: transform 0.6s var(--ease-premium);
+    z-index: 1;
+}
+
+button:hover,
+input[type="submit"]:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+    background-position: 100% 50%;
+}
+
+button:hover::before,
+input[type="submit"]:hover::before {
+    transform: translateX(120%);
+}
+
+button:active,
+input[type="submit"]:active {
+    transform: translateY(0);
+}
+
+form+p,
+.form-signin+p {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.92rem;
+    color: var(--color-text-muted);
+}
+
+/* Delete confirmation "Cancel" link rendered next to the submit button */
+form a {
+    margin-left: 1rem;
+    font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   Search
+   -------------------------------------------------------------------------- */
+
+main form[method="GET"],
+main form[method="get"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 1rem;
+    padding: 1.75rem 2rem;
+}
+
+main form[method="GET"] label,
+main form[method="get"] label {
+    width: 100%;
+}
+
+main form[method="GET"] input,
+main form[method="get"] input {
+    min-width: 220px;
+}
+
+section h2 {
+    margin-top: 2.25rem;
+    font-size: 1.35rem;
+}
+
+section article {
+    padding: 1.25rem 1.6rem;
+}
+
+section h3 {
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Misc
+   -------------------------------------------------------------------------- */
+
+address {
+    font-style: normal;
+    color: var(--color-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 640px) {
+    main {
+        padding: 2.25rem 1.1rem 3rem;
+    }
+
+    header nav {
+        padding: 1rem;
+        gap: 0.9rem;
+    }
+
+    form {
+        padding: 1.75rem 1.5rem;
+    }
+
+    main article,
+    main>h2,
+    main>h2+p,
+    main>h2+p:not(:has(+ p)),
+    main>h2+p+p {
+        padding-left: 1.4rem;
+        padding-right: 1.4rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    h2 {
+        font-size: 1.45rem;
+    }
+
+    main hr+p:first-letter {
+        font-size: 2.6em;
+    }
+
+    main pre {
+        padding: 1.1rem 1.25rem;
+    }
+}
